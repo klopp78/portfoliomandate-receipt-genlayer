@@ -28,6 +28,18 @@ GENVM_VERSION=v0.6.0-rc19 pytest tests -q
 genvm-lint lint contracts/portfolio_mandate_receipt.py
 ```
 
-## Live Deployment (Studionet 61999)
+## Live Deployment & Verified Workflow (Studionet 61999)
 
-- Status: Pending deployment & live verification.
+- **Contract address**: [`0xB63aCEFb8497aFFf1bC24533Cc2e1Daba9Ca07B5`](https://explorer-studio.genlayer.com/address/0xB63aCEFb8497aFFf1bC24533Cc2e1Daba9Ca07B5)
+- **Source SHA-256** (LF-normalized, trimmed): `84ec18d9f879cbc81fce495386986a0423d3aa0a77f8cfbc19c1b13d363ed6da`
+- **Controlled 5-transaction lifecycle** (`demo.json`, verified via `node scripts/verify.mjs`):
+  - `deploy`: `0x2454bae85c3e277c13628298757b1b53a5502caf8aafb075a9e402ca5f0e7cbf`
+  - `create_mandate` (`manager` `0xe22d...156b`): `0x263fb1ec397819024a90c29f0260eb7817e917ce52dd46765de2c0e9299b25ab` (`mid`: `e211ea095785b935d391ea92cf41a96b96bb868bed7ca21d93a8c5bb6d434bb7`)
+  - `submit_proposal` (`proposer` `0x1ca1...c271`): `0x549462c3de42983acaee57366a861e831bdce9f0ea4d615eb9ebfa4cb4a311b1` (`pid`: `95b96229e0188f87efdb8667fd6fd680547c3b9a34224a540f95e7e4262f4a6d`, `verdict: "compliant"`)
+  - `finalize_receipt`: `0xc796d02f21637f33ed98118df1eab3a6b582f38d56b46f3e515c8e121b38b02c`
+  - `revoke_mandate` (`manager`): `0x37893306fda69e7a2ec2ab54bf5cb9af8857f20b31230a8a1f5155a49252e243` (receipt retained, `usable(pid) == false`)
+
+```bash
+npm ci --ignore-scripts
+node scripts/verify.mjs
+```

@@ -56,7 +56,7 @@ const actions = [
   ['deploy', manager, []],
   ['create_mandate', manager, ['core-eth-mandate', '-', proposer, JSON.stringify(rules)]],
   ['submit_proposal', proposer, [mid, ph, JSON.stringify(items), 'run-001']],
-  ['finalize_receipt', manager, [pid, ph]],
+  ['finalize_receipt', proposer, [pid, ph]],
   ['revoke_mandate', manager, [mid]],
 ]
 

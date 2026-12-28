@@ -1,0 +1,16 @@
+{
+  "chain": "studionet",
+  "chainId": 61999,
+  "address": "0xB63aCEFb8497aFFf1bC24533Cc2e1Daba9Ca07B5",
+  "manager": "0xe22d4dc6865bd451411479d3a146eafbd87d156b",
+  "proposer": "0x1ca1256c6b1ac85dfcefef6fe3fa2bae996ec271",
+  "mid": "e211ea095785b935d391ea92cf41a96b96bb868bed7ca21d93a8c5bb6d434bb7",
+  "pid": "95b96229e0188f87efdb8667fd6fd680547c3b9a34224a540f95e7e4262f4a6d",
+  "transactions": [
+    "0x2454bae85c3e277c13628298757b1b53a5502caf8aafb075a9e402ca5f0e7cbf",
+    "0x263fb1ec397819024a90c29f0260eb7817e917ce52dd46765de2c0e9299b25ab",
+    "0x549462c3de42983acaee57366a861e831bdce9f0ea4d615eb9ebfa4cb4a311b1",
+    "0xc796d02f21637f33ed98118df1eab3a6b582f38d56b46f3e515c8e121b38b02c",
+    "0x37893306fda69e7a2ec2ab54bf5cb9af8857f20b31230a8a1f5155a49252e243"
+  ]
+}
