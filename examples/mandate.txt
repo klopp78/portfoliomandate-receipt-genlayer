@@ -1,0 +1,4 @@
+Portfolio Mandate Rules (v1)
+Max single-asset weight is 25 percent of portfolio NAV.
+Zero allocation to unverified or illiquid meme tokens.
+At least 20 percent of portfolio must remain in USDC or liquid stablecoins.

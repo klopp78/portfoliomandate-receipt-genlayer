@@ -1,0 +1,4 @@
+AI Portfolio Rebalance Proposal (run-001)
+ETH spot weight set to 22 percent (within 25 percent cap).
+Excluded all unverified meme tokens; 0 percent allocation.
+USDC reserve set to 25 percent of portfolio NAV.
