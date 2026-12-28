@@ -2,7 +2,7 @@
 
 Consensus-bound mandate compliance receipts for AI-generated portfolio proposals and rebalance plans on GenLayer (`portfoliomandatereceipt.1`).
 
-Built on the principle that **the AI that picks shouldn't be the one that checks**: a portfolio manager freezes explicit mandate rules on-chain, an authorized proposer AI agent submits a snapshot-pinned allocation proposal, and GenLayer validators independently audit every rule using `gl.nondet.exec_prompt` + `gl.eq_principle.strict_eq` before a compliance receipt can be finalized.
+Built on the principle that **the AI that picks shouldn't be the one that checks**: a portfolio manager freezes explicit mandate rules on-chain, an authorized proposer AI agent submits a snapshot-pinned allocation proposal, and GenLayer validators independently audit every rule using `gl.nondet.exec_prompt` + `gl.vm.run_nondet` before a compliance receipt can be finalized.
 
 ## Scope & Trust Boundaries
 
@@ -14,7 +14,7 @@ Built on the principle that **the AI that picks shouldn't be the one that checks
 ## Contract Methods (`contracts/portfolio_mandate_receipt.py`)
 
 - `create_mandate(label, parent, proposer, rules_json) -> mid`: Manager freezes 1–6 unique mandate rules and binds a `proposer` address (optionally superseding `parent`).
-- `submit_proposal(mid, snapshot_hash, items_json, nonce) -> pid`: Designated `proposer` submits a SHA-256-pinned proposal and 1–6 allocation items; validators run `evaluate_bundle` via `gl.eq_principle.strict_eq`.
+- `submit_proposal(mid, snapshot_hash, items_json, nonce) -> pid`: Designated `proposer` submits a SHA-256-pinned proposal and 1–6 allocation items; validators run `evaluate_bundle` via `gl.vm.run_nondet`.
 - `supplement_proposal(pid, snapshot_hash, items_json) -> verdict`: Allows one retry if `verdict == "inconclusive"` and before `expires`.
 - `finalize_receipt(pid, expected_snapshot) -> receipt_hash`: Manager or proposer mints an immutable compliance receipt when `verdict == "compliant"` and the mandate is still `current`.
 - `revoke_mandate(mid) -> mid`: Manager revokes a mandate, disabling `usable(pid)` while preserving historical `receipt(pid)`.

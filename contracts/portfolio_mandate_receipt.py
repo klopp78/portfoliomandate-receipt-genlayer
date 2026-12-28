@@ -262,8 +262,13 @@ class PortfolioMandateReceipt(gl.contract.Contract):
             "nonce": nc,
             "expires": expires,
         }
-        comp_raw = gl.eq_principle.strict_eq(lambda: evaluate_bundle(bundle))
-        comp = json.loads(comp_raw)
+        def leader():
+            return evaluate_bundle(bundle)
+
+        def validator(reply):
+            return isinstance(reply, gl.vm.Return) and reply.calldata == evaluate_bundle(bundle)
+
+        comp = json.loads(gl.vm.run_nondet(leader, validator))
         if comp["input"] != key(bundle):
             raise Exception("comparison input mismatch")
         if comp["verdict"] != derive_verdict(comp["rows"]):
@@ -326,8 +331,13 @@ class PortfolioMandateReceipt(gl.contract.Contract):
             "nonce": p_obj["nonce"],
             "expires": p_obj["expires"],
         }
-        comp_raw = gl.eq_principle.strict_eq(lambda: evaluate_bundle(bundle))
-        comp = json.loads(comp_raw)
+        def leader():
+            return evaluate_bundle(bundle)
+
+        def validator(reply):
+            return isinstance(reply, gl.vm.Return) and reply.calldata == evaluate_bundle(bundle)
+
+        comp = json.loads(gl.vm.run_nondet(leader, validator))
         if comp["input"] != key(bundle):
             raise Exception("comparison input mismatch")
         if comp["verdict"] != derive_verdict(comp["rows"]):
